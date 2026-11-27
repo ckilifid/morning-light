@@ -173,29 +173,15 @@ a:hover { text-decoration-color: var(--accent); }
 </style>
 
 <style>
-/* Carousel (staging 2026-11-27). Pattern from CDLLC proof.html .strip; mitigations from the 2026-11-11 evidence brief. */
-.carousel { position: relative; margin: 0; }
-[data-car-track] { display: flex; align-items: flex-start; gap: var(--space-4); overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none; overscroll-behavior-x: contain; -webkit-overflow-scrolling: touch; -webkit-mask-image: linear-gradient(90deg, transparent, #000 3%, #000 97%, transparent); mask-image: linear-gradient(90deg, transparent, #000 3%, #000 97%, transparent); padding: 4px 0; }
-[data-car-track]::-webkit-scrollbar { display: none; }
-[data-car-track]:focus-visible { outline: 2px solid var(--fg-1); outline-offset: 2px; }
-[data-car-track].is-moving { scroll-snap-type: none; }
-[data-car-track].is-paused { scroll-snap-type: x proximity; }
-[data-car-track] > .plate { flex: 0 0 min(360px, 82vw); scroll-snap-align: start; }
-.gallery[data-car-track] { display: flex; grid-template-columns: none; margin: 0; }
-.gallery[data-car-track] > .gallery-thumb { flex: 0 0 min(190px, 52vw); scroll-snap-align: start; }
-.car-ctl { display: flex; align-items: center; gap: var(--space-2); margin-top: var(--space-3); }
-.car-btn { min-height: 36px; min-width: 36px; padding: 0 var(--space-3); background: transparent; color: var(--fg-1); border: 1px solid var(--rule); font-family: var(--font-sans); font-size: var(--text-meta); font-weight: var(--weight-medium); cursor: pointer; }
-.car-btn:hover { border-color: var(--fg-1); }
-.car-btn:focus-visible { outline: 2px solid var(--fg-1); outline-offset: 2px; }
-.car-toggle { display: none; margin-left: auto; }
-.carousel.has-motion .car-toggle { display: inline-block; }
-@media (min-width: 768px) {
-  [data-car-track] > .plate { flex-basis: calc((100% - 2 * var(--space-6)) / 3); }
-  [data-car-track] { gap: var(--space-6); }
-  .gallery[data-car-track] { gap: var(--space-4); }
-  .gallery[data-car-track] > .gallery-thumb { flex-basis: calc((100% - 4 * var(--space-4)) / 5); }
-}
-@media (prefers-reduced-motion: reduce) { [data-car-track] { scroll-behavior: auto; } }
+.strip{display:flex;gap:16px;overflow-x:auto;scroll-snap-type:x mandatory;padding:4px 96px 18px;margin:0 -96px;scrollbar-width:none;-webkit-mask-image:linear-gradient(90deg,transparent,#000 3%,#000 97%,transparent);mask-image:linear-gradient(90deg,transparent,#000 3%,#000 97%,transparent)}
+.strip::-webkit-scrollbar{display:none}
+.strip{align-items:flex-start;padding-top:18px}
+.strip{cursor:pointer}
+@media (max-width:1023px){.strip{padding:4px 16px 18px;margin:0 -16px}}
+.strip > .plate{flex:0 0 min(360px,82vw);scroll-snap-align:start}
+.strip > .gallery-thumb{flex:0 0 min(220px,60vw);scroll-snap-align:start}
+.gallery.strip{margin-top:var(--space-6)}
+.proof, .paintings { overflow-x: clip; }
 </style>
 </head>
 <body>
@@ -264,8 +250,7 @@ body { background: var(--bg); }
       </a>
       <p class="morning-figcap">Ellen talking about the collection at the Brinton Museum, Big Horn, Wyoming, 2020. Tap the image for the full 15-minute interview.</p>
     </header>
-    <div class="carousel" role="region" aria-roledescription="carousel" aria-label="The Collection, 17 paintings">
-    <div data-car-track class="car-track" tabindex="0" role="group" aria-label="The Collection, 17 paintings">
+    <div class="strip" tabindex="0" role="region" aria-label="The Collection">
           <figure class="plate">
         <img class="plate-img" src="img/3eb1cdb259f241f887d6ed5e28f38439.jpg" alt="Brave New World" loading="lazy">
         <figcaption class="plate-cap">
@@ -386,8 +371,6 @@ body { background: var(--bg); }
         </figcaption>
       </figure>
     </div>
-    <div class="car-ctl"><button type="button" class="car-btn car-prev" aria-label="The Collection, 17 paintings: previous">&lsaquo;</button><button type="button" class="car-btn car-next" aria-label="The Collection, 17 paintings: next">&rsaquo;</button><button type="button" class="car-btn car-toggle">Pause</button></div>
-    </div>
     <blockquote class="morning-quote">I just feel so lucky that I fell into this. I was always painting them running — the iconic freedom theme — but here it's something different.</blockquote>
   </section>
 
@@ -402,8 +385,7 @@ body { background: var(--bg); }
     <h2 class="proof-title">Ellen's Other Work</h2>
     <p class="proof-copy">Ellen trained at Pratt. Her work took her to Africa, then back to the States, drawn to the West and the wildlife that call the Rocky Mountains home.</p>
     <p class="proof-copy">Her paintings have been carried by fine art galleries across the West.</p>
-    <div class="carousel" role="region" aria-roledescription="carousel" aria-label="Ellen's other work, 18 paintings">
-    <div class="gallery" id="ellens-gallery" data-car-track tabindex="0" role="group" aria-label="Ellen's other work, 18 paintings">
+    <div class="gallery strip" id="ellens-gallery" tabindex="0" role="region" aria-label="Ellen's other work">
       <a class="gallery-thumb" href="#art-giraffe" aria-label="Enlarge painting of a giraffe"><img src="img/a395c13e28e909f308b88118713c6550.jpg" alt="Giraffe, painting by Ellen Dudley"></a>
       <a class="gallery-thumb" href="#art-lion" aria-label="Enlarge painting of a lion"><img src="img/c6ab0fcf085c44ead3496dd7551c7794.jpg" alt="Lion, painting by Ellen Dudley"></a>
       <a class="gallery-thumb" href="#art-buck" aria-label="Enlarge painting of a mule deer buck"><img src="img/4a57bad038aade624aa091fba852b078.jpg" alt="Mule deer buck, painting by Ellen Dudley"></a>
@@ -422,8 +404,6 @@ body { background: var(--bg); }
       <a class="gallery-thumb" href="#art-goat" aria-label="Enlarge painting of mountain goats"><img src="img/4127cd026be6b0e4ec33e31f220ea588.jpg" alt="Mountain goats, painting by Ellen Dudley"></a>
       <a class="gallery-thumb" href="#art-pronghorn" aria-label="Enlarge painting of a pronghorn"><img src="img/82ff4e34d7baa9a2f4cd0e4a1b233e73.jpg" alt="Pronghorn, painting by Ellen Dudley"></a>
       <a class="gallery-thumb" href="#art-ram2" aria-label="Enlarge painting of a bighorn ram"><img src="img/30064656d2051504cfa0dd0d038a29eb.jpg" alt="Bighorn ram, painting by Ellen Dudley"></a>
-    </div>
-    <div class="car-ctl"><button type="button" class="car-btn car-prev" aria-label="Ellen's other work, 18 paintings: previous">&lsaquo;</button><button type="button" class="car-btn car-next" aria-label="Ellen's other work, 18 paintings: next">&rsaquo;</button><button type="button" class="car-btn car-toggle">Pause</button></div>
     </div>
     <a class="lightbox" id="art-buck" href="#ellens-gallery" aria-label="Close enlarged painting"><img src="img/4a57bad038aade624aa091fba852b078.jpg" alt="Mule deer buck, painting by Ellen Dudley"></a>
     <a class="lightbox" id="art-ram" href="#ellens-gallery" aria-label="Close enlarged painting"><img src="img/0babe0292fa578813de59f9ace8183a7.jpg" alt="Bighorn ram, painting by Ellen Dudley"></a>
@@ -482,63 +462,6 @@ body { background: var(--bg); }
   });
 })();
 </script>
-<script>
-(function () {
-  var reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
-  var motionOK = !reduce && matchMedia('(min-width: 768px) and (hover: hover)').matches;
-  var SPEED = 36; /* px per second: about one painting per 10 s at desktop width */
-  document.querySelectorAll('.carousel').forEach(function (root) {
-    var track = root.querySelector('[data-car-track]');
-    var items = [].slice.call(track.children);
-    var prev = root.querySelector('.car-prev'), next = root.querySelector('.car-next'), tog = root.querySelector('.car-toggle');
-    var label = root.getAttribute('aria-label');
-    function step(dir) {
-      var w = items.length > 1 ? items[1].offsetLeft - items[0].offsetLeft : track.clientWidth * 0.8;
-      track.scrollBy({ left: dir * w, behavior: reduce ? 'auto' : 'smooth' });
-    }
-    var paused = false, moving = false, pos = 0, last = 0, setW = function () { return 0; };
-    function setPaused(p) {
-      paused = p;
-      if (!moving) return;
-      track.classList.toggle('is-paused', p); track.classList.toggle('is-moving', !p);
-      tog.textContent = p ? 'Play' : 'Pause';
-      tog.setAttribute('aria-label', p ? label + ': play' : label + ': pause');
-    }
-    prev.addEventListener('click', function () { setPaused(true); step(-1); });
-    next.addEventListener('click', function () { setPaused(true); step(1); });
-    track.addEventListener('keydown', function (e) {
-      if (e.key === 'ArrowRight') { e.preventDefault(); setPaused(true); step(1); }
-      if (e.key === 'ArrowLeft') { e.preventDefault(); setPaused(true); step(-1); }
-    });
-    if (!motionOK || items.length < 2) return;
-    /* Desktop with a pointer: slow seamless loop, clone set is hidden from assistive tech and inert. */
-    items.forEach(function (c) { var k = c.cloneNode(true); k.setAttribute('aria-hidden', 'true'); k.setAttribute('inert', ''); k.removeAttribute('id'); track.appendChild(k); });
-    var firstClone = track.children[items.length];
-    setW = function () { return firstClone.offsetLeft - items[0].offsetLeft; };
-    moving = true; root.classList.add('has-motion'); track.classList.add('is-moving');
-    tog.textContent = 'Pause'; tog.setAttribute('aria-label', label + ': pause');
-    tog.addEventListener('click', function () { setPaused(!paused); });
-    var hover = false, focus = false;
-    root.addEventListener('mouseenter', function () { hover = true; });
-    root.addEventListener('mouseleave', function () { hover = false; });
-    root.addEventListener('focusin', function () { focus = true; });
-    root.addEventListener('focusout', function () { focus = false; });
-    pos = track.scrollLeft;
-    function tick(t) {
-      var dt = last ? Math.min(t - last, 64) / 1000 : 0; last = t;
-      var w = setW();
-      if (!paused && !hover && !focus && !document.hidden) {
-        if (Math.abs(track.scrollLeft - pos) > 2) pos = track.scrollLeft;
-        pos += SPEED * dt; if (w > 0 && pos >= w) pos -= w;
-        track.scrollLeft = pos;
-      } else {
-        pos = track.scrollLeft; if (w > 0 && pos >= w) { pos -= w; track.scrollLeft = pos; }
-      }
-      requestAnimationFrame(tick);
-    }
-    requestAnimationFrame(tick);
-  });
-})();
-</script>
+<script>(function(){[['.paintings .strip','The Collection'],['#ellens-gallery','Ellen\'s other work']].forEach(function(cfg){var s=document.querySelector(cfg[0]),L=cfg[1];if(!s||matchMedia('(prefers-reduced-motion: reduce)').matches)return;var cards=[].slice.call(s.children);if(!cards.length)return;function addSet(){cards.forEach(function(c){var k=c.cloneNode(true);k.setAttribute('aria-hidden','true');k.setAttribute('inert','');s.appendChild(k);});}addSet();var first=s.children[cards.length];function setW(){return first.offsetLeft-cards[0].offsetLeft;}var guard=0;while(guard++<6&&setW()>0&&s.scrollWidth<s.clientWidth+setW()*2)addSet();s.style.scrollSnapType='none';var pos=s.scrollLeft,paused=false,last=0,SPEED=128;function tick(t){var dt=last?Math.min(t-last,64)/1000:0;last=t;var w=setW();if(!paused&&!document.hidden){if(Math.abs(s.scrollLeft-pos)>2)pos=s.scrollLeft;pos+=SPEED*dt;if(w>0&&pos>=w)pos-=w;s.scrollLeft=pos;}else{pos=s.scrollLeft;if(w>0&&pos>=w){pos-=w;s.scrollLeft=pos;}}requestAnimationFrame(tick);}requestAnimationFrame(tick);function toggle(){paused=!paused;s.classList.toggle('paused',paused);s.setAttribute('aria-label',paused?L+', paused. Click to play':L+', moving. Click to pause');}s.setAttribute('aria-label',L+', moving. Click to pause');s.addEventListener('click',function(e){if(e.target.closest('a,.plate-img'))return;toggle();});s.addEventListener('keydown',function(e){if(e.key===' '||e.key==='Enter'){e.preventDefault();toggle();}});});})();</script>
 </body>
 </html>
