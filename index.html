@@ -470,5 +470,53 @@ body { background: var(--bg); }
 })();
 </script>
 <script>(function(){[['.paintings .strip','The Collection'],['#ellens-gallery','Ellen\'s other work']].forEach(function(cfg){var s=document.querySelector(cfg[0]),L=cfg[1];if(!s||matchMedia('(prefers-reduced-motion: reduce)').matches)return;var cards=[].slice.call(s.children);if(!cards.length)return;function addSet(){cards.forEach(function(c){var k=c.cloneNode(true);k.setAttribute('aria-hidden','true');k.setAttribute('inert','');s.appendChild(k);});}addSet();var first=s.children[cards.length];function setW(){return first.offsetLeft-cards[0].offsetLeft;}var guard=0;while(guard++<6&&setW()>0&&s.scrollWidth<s.clientWidth+setW()*2)addSet();s.style.scrollSnapType='none';var pos=s.scrollLeft,paused=false,last=0,SPEED=128;function tick(t){var dt=last?Math.min(t-last,64)/1000:0;last=t;var w=setW();if(!paused&&!document.hidden){if(Math.abs(s.scrollLeft-pos)>2)pos=s.scrollLeft;pos+=SPEED*dt;if(w>0&&pos>=w)pos-=w;s.scrollLeft=pos;}else{pos=s.scrollLeft;if(w>0&&pos>=w){pos-=w;s.scrollLeft=pos;}}requestAnimationFrame(tick);}requestAnimationFrame(tick);function toggle(){paused=!paused;s.classList.toggle('paused',paused);s.setAttribute('aria-label',paused?L+', paused. Click to play':L+', moving. Click to pause');}s.setAttribute('aria-label',L+', moving. Click to pause');s.addEventListener('click',function(e){if(e.target.closest('a,.plate-img'))return;toggle();});s.addEventListener('keydown',function(e){if(e.key===' '||e.key==='Enter'){e.preventDefault();toggle();}});});})();</script>
+<script>
+// GA4 event tracking
+(function () {
+  var fired = {};
+  var thresholds = [25, 50, 75, 90];
+  function onScroll() {
+    var doc = document.documentElement;
+    var max = doc.scrollHeight - doc.clientHeight;
+    if (max <= 0) return;
+    var pct = (doc.scrollTop / max) * 100;
+    thresholds.forEach(function (t) {
+      if (pct >= t && !fired[t]) {
+        fired[t] = true;
+        gtag('event', 'scroll_depth', { percent_scrolled: t });
+      }
+    });
+  }
+  window.addEventListener('scroll', onScroll, { passive: true });
+  onScroll();
+  document.addEventListener('click', function (e) {
+    var a = e.target.closest ? e.target.closest('a[href]') : null;
+    if (!a) return;
+    var href = a.getAttribute('href') || '';
+    if (href.indexOf('sms:') === 0) {
+      gtag('event', 'click_sms');
+    } else if (href.indexOf('youtube.com') !== -1) {
+      gtag('event', 'click_youtube');
+    } else if (href.indexOf('#art-') === 0) {
+      gtag('event', 'click_painting', { painting: href.slice(1) });
+    }
+  });
+  if ('IntersectionObserver' in window) {
+    var seen = {};
+    var observer = new IntersectionObserver(function (entries) {
+      entries.forEach(function (entry) {
+        if (entry.isIntersecting && entry.intersectionRatio >= 0.5 && !seen[entry.target.id]) {
+          seen[entry.target.id] = true;
+          gtag('event', 'view_painting', { painting: entry.target.id });
+          observer.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.5 });
+    document.querySelectorAll('section[id^="art-"], [id^="art-"]').forEach(function (el) {
+      observer.observe(el);
+    });
+  }
+})();
+</script>
 </body>
 </html>
